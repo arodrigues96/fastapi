@@ -8,7 +8,8 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.12, <4.0"
 dependencies = [
-    "fastapi[standard] (>=0.138.0,<0.139.0)"
+    "fastapi[standard] (>=0.138.0,<0.139.0)",
+    "pydantic[email] (>=2.13.4,<3.0.0)"
 ]
 
 
@@ -30,7 +31,7 @@ pythonpath = "."
 addopts = '-p no:warnings'
 
 [tool.ruff]
-line-length = 79
+line-length = 100
 extend-exclude =  ['migrations']
 
 [tool.ruff.lint]
@@ -42,7 +43,7 @@ preview = true
 quote-style = 'single'
 
 [tool.taskipy.tasks]
-run = 'fastapi dev fast_zero/app.py'
+run = 'fastapi dev fast_zero/app.py --host 0.0.0.0 --port 8000'
 
 pre_test = 'task lint'
 test = 'pytest --cov=fast_zero -vv'

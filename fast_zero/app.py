@@ -1,8 +1,25 @@
+from http import HTTPStatus
+
 from fastapi import FastAPI
+
+from fast_zero.schemas import Message, UserPublic, UserSchema
 
 app = FastAPI()
 
+lista = []
 
-@app.get('/')
+
+@app.get('/', status_code=HTTPStatus.OK, response_model=Message)  # Declaring status code (optional)
 def read_root():
     return {'message': 'Hello World!'}
+
+
+@app.post('/users', status_code=HTTPStatus.CREATED, response_model=UserPublic)
+def create_user(user: UserSchema):
+    lista.append(user)
+    return user
+
+
+@app.get('/list_users', status_code=HTTPStatus.OK)
+def list_users():
+    return lista
