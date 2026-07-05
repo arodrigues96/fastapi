@@ -11,6 +11,15 @@ class UserSchema(BaseModel):  # To post my users
     password: str
 
 
+class UserDB(UserSchema):  # Herda from UserSchema
+    id: int
+
+
 class UserPublic(BaseModel):  # To post my users
+    id: int
     username: str
     email: EmailStr
+
+
+class UserList(BaseModel):
+    users: list[UserPublic]
